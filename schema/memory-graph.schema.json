@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmemorystandard.org/schema/v0.1/memory-graph.schema.json",
+  "title": "OMS Memory Graph",
+  "description": "The complete export of a user's memory graph. Used for portability between providers. Defined in §9 of the Open Memory Standard v0.1.",
+  "type": "object",
+  "required": ["oms_version", "exported_at", "provider", "user_id", "contexts", "memories", "relationships"],
+  "properties": {
+    "oms_version": {
+      "type": "string",
+      "description": "The version of the OMS specification this export conforms to.",
+      "const": "0.1"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this export was generated. ISO 8601."
+    },
+    "provider": {
+      "type": "string",
+      "description": "Identifier of the provider that generated this export.",
+      "minLength": 1
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Identifier of the user whose memory graph this represents.",
+      "minLength": 1
+    },
+    "contexts": {
+      "type": "array",
+      "description": "All context boundary definitions. MUST include the global context.",
+      "items": {
+        "$ref": "context-boundary.schema.json"
+      },
+      "contains": {
+        "properties": {
+          "name": { "const": "global" }
+        },
+        "required": ["name"]
+      }
+    },
+    "memories": {
+      "type": "array",
+      "description": "All memory objects belonging to the user.",
+      "items": {
+        "$ref": "memory-object.schema.json"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "description": "All relationships between memory objects, represented as standalone objects.",
+      "items": {
+        "$ref": "relationship.schema.json"
+      }
+    }
+  },
+  "additionalProperties": true
+}

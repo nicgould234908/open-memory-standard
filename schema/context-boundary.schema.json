@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmemorystandard.org/schema/v0.1/context-boundary.schema.json",
+  "title": "OMS Context Boundary",
+  "description": "A named scope that governs where memories are stored and retrieved. Defined in §7 of the Open Memory Standard v0.1.",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The label for this context (e.g., 'work', 'personal', 'coding'). The 'global' context is always present.",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "description": "A human-readable description of what this context covers."
+    }
+  },
+  "additionalProperties": true
+}

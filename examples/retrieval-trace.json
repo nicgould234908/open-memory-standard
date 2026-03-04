@@ -1,0 +1,42 @@
+{
+  "_comment": "A retrieval trace showing what happened when the user asked 'What tools and languages does the team use on the BHP project?'",
+
+  "trace_id": "trc_01JV9U3W4X5Z2AB6CD7E8F0H",
+  "query": "BHP project tools languages technology stack",
+  "timestamp": "2025-02-22T11:00:00Z",
+  "active_contexts": ["work"],
+  "retrieved": [
+    {
+      "memory_id": "mem_01JS6O8T1U2W0XY4AB5C3E7G",
+      "relevance_score": 0.93,
+      "retrieval_method": "semantic",
+      "context_match": ["work"]
+    },
+    {
+      "memory_id": "mem_chain_003",
+      "relevance_score": 0.87,
+      "retrieval_method": "semantic",
+      "context_match": ["work"]
+    },
+    {
+      "memory_id": "mem_chain_004",
+      "relevance_score": 0.82,
+      "retrieval_method": "graph_traversal",
+      "context_match": ["work"]
+    }
+  ],
+  "excluded": [
+    {
+      "memory_id": "mem_chain_002",
+      "reason": "superseded"
+    },
+    {
+      "memory_id": "mem_chain_001",
+      "reason": "below_threshold"
+    },
+    {
+      "memory_id": "mem_01JP2L5Q8R3T7UV1XY9W0B4D",
+      "reason": "context_mismatch"
+    }
+  ]
+}

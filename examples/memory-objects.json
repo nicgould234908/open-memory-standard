@@ -1,0 +1,175 @@
+[
+  {
+    "_comment": "An explicit fact — the user stated this directly.",
+    "id": "mem_01JN7K3M9X2P5QR8VW4T6Y0Z",
+    "content": "User lives in Newcastle, NSW.",
+    "type": {
+      "source": "explicit",
+      "kind": "fact"
+    },
+    "temporal": {
+      "created_at": "2025-02-20T09:15:00Z",
+      "updated_at": "2025-02-20T09:15:00Z",
+      "stated_at": "2025-02-20T09:15:00Z"
+    },
+    "weight": {
+      "significance": 0.8,
+      "confidence": 0.95
+    },
+    "provenance": {
+      "provider": "claude",
+      "method": "conversation",
+      "conversation_id": "conv_abc123"
+    },
+    "contexts": ["work"]
+  },
+  {
+    "_comment": "An explicit preference — the user expressed a like or dislike.",
+    "id": "mem_01JP2L5Q8R3T7UV1XY9W0B4D",
+    "content": "User prefers concise, direct communication over lengthy explanations.",
+    "type": {
+      "source": "explicit",
+      "kind": "preference"
+    },
+    "temporal": {
+      "created_at": "2025-02-18T14:22:00Z",
+      "updated_at": "2025-02-18T14:22:00Z",
+      "stated_at": "2025-02-18T14:22:00Z"
+    },
+    "weight": {
+      "significance": 0.6,
+      "confidence": 0.9
+    },
+    "provenance": {
+      "provider": "claude",
+      "method": "conversation",
+      "conversation_id": "conv_def456"
+    },
+    "contexts": ["global"]
+  },
+  {
+    "_comment": "An implicit reflection — the system inferred this from multiple conversations.",
+    "id": "mem_01JN8R4N0Y3Q6RS9WX5U7Z1B",
+    "content": "User prefers architectural thinking and strategic design over deep implementation details.",
+    "type": {
+      "source": "implicit",
+      "kind": "reflection"
+    },
+    "temporal": {
+      "created_at": "2025-02-21T02:00:00Z",
+      "updated_at": "2025-02-21T02:00:00Z"
+    },
+    "weight": {
+      "significance": 0.7,
+      "confidence": 0.75
+    },
+    "provenance": {
+      "provider": "claude",
+      "method": "system-inferred"
+    },
+    "contexts": ["work"],
+    "relationships": [
+      {
+        "type": "derives_from",
+        "target_id": "mem_01JN7K3M9X2P5QR8VW4T6Y1A"
+      }
+    ]
+  },
+  {
+    "_comment": "An explicit plan — the user stated an intention.",
+    "id": "mem_01JQ4M6R9S0U8VW2YZ3A1C5E",
+    "content": "User intends to publish an article on AI memory standards, followed by a GitHub specification repository.",
+    "type": {
+      "source": "explicit",
+      "kind": "plan"
+    },
+    "temporal": {
+      "created_at": "2025-02-19T11:45:00Z",
+      "updated_at": "2025-02-19T11:45:00Z",
+      "stated_at": "2025-02-19T11:45:00Z"
+    },
+    "weight": {
+      "significance": 0.85,
+      "confidence": 0.9
+    },
+    "provenance": {
+      "provider": "claude",
+      "method": "conversation",
+      "conversation_id": "conv_ghi789"
+    },
+    "contexts": ["work"]
+  },
+  {
+    "_comment": "An explicit decision — the user made a choice.",
+    "id": "mem_01JR5N7S0T1V9WX3ZA4B2D6F",
+    "content": "User chose Substack as the primary publication platform for thought leadership content.",
+    "type": {
+      "source": "explicit",
+      "kind": "decision"
+    },
+    "temporal": {
+      "created_at": "2025-02-20T16:30:00Z",
+      "updated_at": "2025-02-20T16:30:00Z",
+      "stated_at": "2025-02-20T16:30:00Z"
+    },
+    "weight": {
+      "significance": 0.7,
+      "confidence": 0.95
+    },
+    "provenance": {
+      "provider": "claude",
+      "method": "conversation",
+      "conversation_id": "conv_jkl012"
+    },
+    "contexts": ["work"]
+  },
+  {
+    "_comment": "A domain fact — not about the user personally, but knowledge they provided.",
+    "id": "mem_01JS6O8T1U2W0XY4AB5C3E7G",
+    "content": "The BHP Advanced Predictive Maintenance engagement uses XMPro's digital twin platform with Azure infrastructure.",
+    "type": {
+      "source": "explicit",
+      "kind": "fact"
+    },
+    "temporal": {
+      "created_at": "2025-02-15T10:00:00Z",
+      "updated_at": "2025-02-15T10:00:00Z",
+      "stated_at": "2025-02-15T10:00:00Z"
+    },
+    "weight": {
+      "significance": 0.9,
+      "confidence": 0.95
+    },
+    "provenance": {
+      "provider": "claude",
+      "method": "conversation",
+      "conversation_id": "conv_mno345"
+    },
+    "contexts": ["work"]
+  },
+  {
+    "_comment": "An observation — a direct record of something the user did.",
+    "id": "mem_01JT7P9U2V3X1YZ5BC6D4F8H",
+    "content": "User conducted a systematic RAG chunking benchmark comparing fixed-size and semantic strategies against XMPro documentation.",
+    "type": {
+      "source": "explicit",
+      "kind": "observation"
+    },
+    "temporal": {
+      "created_at": "2025-01-28T09:30:00Z",
+      "updated_at": "2025-01-28T09:30:00Z",
+      "stated_at": "2025-01-28T09:30:00Z",
+      "event_at": "2025-01-25T00:00:00Z"
+    },
+    "weight": {
+      "significance": 0.65,
+      "confidence": 0.9
+    },
+    "provenance": {
+      "provider": "claude",
+      "method": "conversation",
+      "conversation_id": "conv_pqr678"
+    },
+    "contexts": ["work"]
+  }
+]

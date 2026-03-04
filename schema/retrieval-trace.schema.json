@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmemorystandard.org/schema/v0.1/retrieval-trace.schema.json",
+  "title": "OMS Retrieval Trace",
+  "description": "A record of which memories were used and excluded when generating a response. Defined in §6 of the Open Memory Standard v0.1.",
+  "type": "object",
+  "required": ["trace_id", "query", "timestamp", "active_contexts", "retrieved", "excluded"],
+  "properties": {
+    "trace_id": {
+      "type": "string",
+      "description": "Unique identifier for this trace.",
+      "minLength": 1
+    },
+    "query": {
+      "type": "string",
+      "description": "The query or representation the system used to search the memory store. Need not be identical to the user's prompt."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the retrieval was performed. ISO 8601."
+    },
+    "active_contexts": {
+      "type": "array",
+      "description": "The contexts active for the session at the time of retrieval, excluding global (which is always included). An empty array indicates global only.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retrieved": {
+      "type": "array",
+      "description": "Memories that informed the response.",
+      "items": {
+        "$ref": "#/$defs/retrieved_memory"
+      }
+    },
+    "excluded": {
+      "type": "array",
+      "description": "Memories that were candidates but were filtered out.",
+      "items": {
+        "$ref": "#/$defs/excluded_memory"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "retrieved_memory": {
+      "type": "object",
+      "required": ["memory_id"],
+      "properties": {
+        "memory_id": {
+          "type": "string",
+          "description": "The id of the retrieved memory object.",
+          "minLength": 1
+        },
+        "relevance_score": {
+          "type": "number",
+          "description": "The provider's relevance score for this memory against the query. Scale is provider-defined."
+        },
+        "retrieval_method": {
+          "type": "string",
+          "description": "How the memory was found. Standard values: 'semantic', 'keyword', 'recency', 'graph_traversal'. Providers may extend.",
+          "examples": ["semantic", "keyword", "recency", "graph_traversal"]
+        },
+        "context_match": {
+          "type": "array",
+          "description": "Which context boundaries matched for this retrieval.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "excluded_memory": {
+      "type": "object",
+      "required": ["memory_id", "reason"],
+      "properties": {
+        "memory_id": {
+          "type": "string",
+          "description": "The id of the excluded memory object.",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why this memory was excluded. Standard values: 'below_threshold', 'context_mismatch', 'decayed', 'superseded'. Providers may extend.",
+          "examples": ["below_threshold", "context_mismatch", "decayed", "superseded"]
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

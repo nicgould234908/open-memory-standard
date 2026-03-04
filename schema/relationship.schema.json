@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmemorystandard.org/schema/v0.1/relationship.schema.json",
+  "title": "OMS Relationship",
+  "description": "A typed link between two memory objects. Defined in §5 of the Open Memory Standard v0.1.",
+  "type": "object",
+  "required": ["type", "source_id", "target_id"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "The relationship type. Standard types: 'supersedes', 'derives_from', 'contradicts', 'extends', 'supports'. Providers may add custom types using namespaced format (e.g., 'x-provider/custom-type').",
+      "examples": ["supersedes", "derives_from", "contradicts", "extends", "supports"]
+    },
+    "source_id": {
+      "type": "string",
+      "description": "The id of the originating memory.",
+      "minLength": 1
+    },
+    "target_id": {
+      "type": "string",
+      "description": "The id of the target memory.",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "embedded_relationship": {
+      "title": "Embedded Relationship",
+      "description": "A relationship embedded within a memory object. The source_id is implicitly the containing memory.",
+      "type": "object",
+      "required": ["type", "target_id"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The relationship type.",
+          "examples": ["supersedes", "derives_from", "contradicts", "extends", "supports"]
+        },
+        "target_id": {
+          "type": "string",
+          "description": "The id of the target memory.",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
