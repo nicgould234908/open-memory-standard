@@ -227,6 +227,8 @@ Any receiving system MUST be able to distinguish explicit from implicit memories
 
 Providers SHOULD use this vocabulary where applicable. Providers MAY extend it with additional kind values. Custom kinds MUST be documented by the provider and SHOULD use a namespaced format (e.g., `"x-provider-name/custom-kind"`).
 
+`type.kind` is RECOMMENDED rather than REQUIRED because `type.source` is the load-bearing interoperability field — any receiving system can make safe decisions about trust and portability from the `explicit`/`implicit` distinction alone. `type.kind` adds semantic richness and enables more sophisticated retrieval and reflection, but its absence does not break basic compliance. This choice is intentional for v0.1 to reduce adoption friction; a future version may promote it.
+
 ### 4.3 Temporal Metadata
 
 The `temporal` object records when things happened. Distinguishing between *when the system stored something* and *when the underlying event occurred* is essential for temporal integrity.
@@ -364,6 +366,8 @@ How a provider defines the candidate set that produces exclusions is an implemen
 
 Providers MUST make retrieval traces available to users. The mechanism for exposing traces (API endpoint, UI element, file export) is an implementation detail. A compliant provider SHOULD NOT require payment beyond the base service to access retrieval traces.
 
+Providers MAY redact elements of a retrieval trace where necessary for user safety, legal compliance, or third-party privacy, but such redaction MUST NOT materially undermine the user's ability to understand how memory affected the response.
+
 ---
 
 ## 7. Context Boundaries
@@ -375,6 +379,8 @@ Context boundaries give users control over where memories are stored and where t
 A context boundary is a named scope — for example, `"work"`, `"personal"`, or `"coding"`.
 
 Every memory graph includes an implicit `"global"` context. The global context is the shared base layer: always present, always readable, and cannot be deleted.
+
+The `global` context is intended for memories that are valid across user-defined scopes. Providers SHOULD allow users to reassign or restrict memories that would otherwise default to `global`.
 
 ### 7.2 Behaviour
 
@@ -489,6 +495,8 @@ A provider MAY choose how to handle weight values (`significance`, `confidence`,
 
 ## 10. Conformance Classes
 
+The principles in this document express the architectural direction of OMS. Conformance in v0.1 is tested only through the Storage, Transparency, and Portability classes defined below.
+
 OMS defines three independent conformance classes. A provider may implement any combination. The classes are not hierarchical — a provider may be OMS-Transparent without being OMS-Storage compliant, for example.
 
 ### 10.1 OMS-Storage
@@ -528,7 +536,9 @@ A provider implementing all three conformance classes is **fully OMS-compliant**
 
 ## 11. Extension Points
 
-OMS is designed to be extended. The following areas are intentionally open for provider-specific or community-driven additions.
+OMS is designed to be extended. Providers MAY include extension fields. Unknown extension fields MUST NOT change the meaning of required OMS fields and MUST be safe for receiving systems to ignore.
+
+The following areas are intentionally open for provider-specific or community-driven additions.
 
 | Extension Point | Mechanism |
 |---|---|
@@ -542,6 +552,20 @@ When extending the standard, providers SHOULD document extensions publicly and S
 
 ---
 
+## 12. Out of Scope for v0.1
+
+The following areas are recognised requirements that are explicitly deferred to future versions of this specification. Their absence reflects a deliberate decision to ship the foundational object format and conformance model first, and to allow the community to validate that foundation before tackling more complex protocol work.
+
+| Deferred Item | Notes |
+|---|---|
+| Ongoing synchronisation between providers | Defined in §8.3 as planned for a future version. The current schema is designed to support it. |
+| Conflict resolution policy | How providers should handle contradictory memories when merging graphs from multiple sources. |
+| Shared identity resolution across providers | A mechanism for establishing that two providers are storing memories for the same user without requiring a shared user ID. |
+| Access control and permissions model | Fine-grained controls over which clients or agents can read or write specific memory objects or contexts. |
+| Canonical ontologies for custom `kind` values | A shared registry or taxonomy for `type.kind` extensions, enabling semantic interoperability beyond the standard vocabulary. |
+
+---
+
 ## Appendix A: RFC 2119 Keyword Reference
 
 As defined in [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119):
@@ -550,3 +574,31 @@ As defined in [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119):
 - MUST NOT / SHALL NOT — absolute prohibition.
 - SHOULD / RECOMMENDED — may be ignored with good reason, but implications must be understood.
 - MAY / OPTIONAL — truly optional.
+
+---
+
+## Appendix B: Classifying `explicit` versus `implicit` (Non-Normative)
+
+The `explicit`/`implicit` distinction is the primary interoperability guarantee of OMS. This appendix provides classification guidance for common edge cases. These guidelines are non-normative — they are intended to help implementers apply the distinction consistently, not to add compliance requirements.
+
+### Core pattern
+
+| Scenario | Classification |
+|---|---|
+| User said or directly confirmed it | `explicit` |
+| System inferred or synthesised it without explicit confirmation | `implicit` |
+| Originally implicit, later confirmed by the user | Update `type.source` to `explicit`, or create a new `explicit` memory and link it to the original via `supports` or `supersedes` |
+
+### Edge cases
+
+**User uploads a document containing facts about themselves**
+The facts are derived from user-supplied material, but the user did not state them directly in conversation. Classify as `explicit` if the document was authored by the user and the facts are direct statements. Classify as `implicit` if the facts were extracted or inferred by the system from the document's content.
+
+**System summarises several messages and the user confirms**
+The summary is system-generated — classify as `implicit` at the point of creation. When the user confirms ("yes, that's right"), update the memory's `type.source` to `explicit` or create a new `explicit` memory that `supersedes` the original.
+
+**System infers a preference and the user later confirms it**
+Same pattern: `implicit` at inference, update to `explicit` on confirmation. The confirmation is the key event — it converts the system's interpretation into user-stated ground truth.
+
+**Facts extracted from external documents not authored by the user**
+Classify as `implicit` regardless of the document source. The user did not state these facts — the system extracted them. A receiving provider should treat them as the originating system's interpretation, not as user-stated ground truth.
